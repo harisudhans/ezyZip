@@ -30,6 +30,8 @@ io.use(socketAuth);
 socketHandler(io);
 
 app.set("io", io);
+
+// Logging
 app.use(
     morgan("combined", {
         stream: {
@@ -50,7 +52,10 @@ app.get("/api/health", (req, res) => {
     res.json({
         application: "PulseWorks AI",
         status: "running",
-        socketIO: "enabled"
+        socketIO: "enabled",
+        database: mongoose.connection.readyState === 1
+            ? "connected"
+            : "disconnected"
     });
 });
 
@@ -70,25 +75,24 @@ app.get("/", (req, res) => {
 });
 
 // MongoDB connection
-const mongoUri =
-    process.env.MONGODB_URI ||
-    "mongodb://localhost:27017/Pulseworksai";
+const mongoUri = process.env.MONGODB_URI;
 
 const port = Number(process.env.PORT) || 3000;
 
+if (!mongoUri) {
+    console.error("ERROR: MONGODB_URI environment variable is missing.");
+    process.exit(1);
+}
+
 mongoose.connect(mongoUri)
     .then(() => {
-        server.listen(port, () => {
-            logger.info(
-                `MongoDB connected; API and Socket.IO running at http://localhost:${port}`
-            );
+        console.log("MongoDB connected successfully.");
+
+        server.listen(port, "0.0.0.0", () => {
+            console.log(`API server running on port ${port}`);
         });
     })
     .catch((error) => {
-        logger.error(
-            "Could not start the application:",
-            error.message
-        );
-
+        console.error("MongoDB Connection Error:", error);
         process.exit(1);
     });
