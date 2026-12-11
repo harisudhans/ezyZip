@@ -1,4 +1,6 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "https://ezyzip.onrender.com/api"
+).replace(/\/$/, "");
 
 export const apiRequest = async (path, options = {}) => {
   const headers = new Headers(options.headers || {});

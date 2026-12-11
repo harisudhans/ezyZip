@@ -4,6 +4,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+const API_URL =
+  (import.meta.env.VITE_API_URL || "https://ezyzip.onrender.com/api")
+    .replace(/\/$/, "");
+
 const registerSchema = z.object({
   name: z.string().trim().min(1, "Name is required."),
   email: z.string().trim().min(1, "Email is required.").email("Enter a valid email address."),
@@ -25,7 +29,7 @@ const Register = () => {
   const onSubmit = async (formData) => {
     try {
       const response = await fetch(
-        "http://localhost:3000/api/auth/register",
+        `${API_URL}/auth/register`,
         {
           method: "POST",
           headers: {

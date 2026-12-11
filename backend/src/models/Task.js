@@ -25,4 +25,4 @@ const taskSchema =  new mongoose.Schema({
 
 const Task = mongoose.model("Task",taskSchema,"tasks");//modelname, Schema, DB collection name
 
-export default Task;
+export default Task; 

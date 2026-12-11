@@ -3,7 +3,9 @@ import axios from "axios";
 import { useSearchParams } from "react-router";
 import UserForm from "./UserForm";
 
-const API_URL = "http://localhost:3000/api/users";
+const API_URL =
+  (import.meta.env.VITE_API_URL || "https://ezyzip.onrender.com/api")
+    .replace(/\/$/, "") + "/users";
 
 const User = () => {
   const [searchParams] = useSearchParams();

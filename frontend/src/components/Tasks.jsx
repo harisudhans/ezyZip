@@ -3,7 +3,9 @@ import axios from "axios";
 import { Link, useSearchParams } from "react-router";
 import TaskForm from "./TaskForm";
 
-const API_URL = "http://localhost:3000/api/tasks";
+const API_URL =
+  (import.meta.env.VITE_API_URL || "https://ezyzip.onrender.com/api")
+    .replace(/\/$/, "") + "/tasks";
 const statusFilters = ["All", "To do", "In progress", "Done"];
 const normalizeStatus = (status) => String(status ?? "").trim().toLowerCase();
 
